@@ -6,15 +6,15 @@ namespace Api_Academico.DTOs
     {
         public int Id { get; set; }
 
-        [Required(ErrorMessage = "O nome é obrigatório.")]
+        [Required(ErrorMessage = "O Nome é obrigatório.")]
         [MaxLength(50)]
         public string Nome { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "A matrícula é obrigatória.")]
+        [Required(ErrorMessage = "A Matrícula é obrigatória.")]
         [MaxLength(50)]
         public string Matricula { get; set; } = string.Empty;
 
-        [Range(1, int.MaxValue, ErrorMessage = "A turma é obrigatória.")]
+        [Range(1, int.MaxValue, ErrorMessage = "A Turma é obrigatória.")]
         public int TurmaId { get; set; }
     }
 }
