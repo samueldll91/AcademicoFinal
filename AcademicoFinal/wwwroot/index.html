@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema acadêmico</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Tela 1: colar o token gerado no Swagger -->
+  <section id="tela-token" class="tela-token">
+    <div class="cartao-token">
+      <h1>Sistema acadêmico</h1>
+      <p class="sub">Cole o token gerado no Swagger e bora começar.</p>
+      <form id="form-token">
+        <label for="token">Token JWT</label>
+        <textarea id="token" rows="5" placeholder="eyJhbGciOiJIUzI1NiIs..." required></textarea>
+        <button type="submit" class="btn btn-primario">Acessar</button>
+        <p id="erro-token" class="msg erro" role="alert" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Tela 2: painel -->
+  <div id="painel" hidden>
+    <header class="topo">
+      <h1>Sistema acadêmico</h1>
+      <div class="topo-acoes">
+        <span class="selo">Token ativo</span>
+        <button type="button" id="btn-trocar" class="btn">Trocar token</button>
+      </div>
+    </header>
+
+    <nav class="abas" aria-label="Seções">
+      <button type="button" class="aba" data-aba="turmas">Turmas</button>
+      <button type="button" class="aba" data-aba="alunos">Alunos</button>
+      <button type="button" class="aba" data-aba="professores">Professores</button>
+      <button type="button" class="aba" data-aba="vinculos">Vínculos</button>
+    </nav>
+
+    <main class="conteudo">
+      <h2 id="titulo-lista"></h2>
+      <p id="msg" class="msg" role="status" hidden></p>
+
+      <div class="tabela-wrap">
+        <table id="tabela">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <section class="form-card">
+        <h3 id="titulo-form"></h3>
+        <form id="form-dados">
+          <div class="campos" id="campos"></div>
+          <div class="acoes-form">
+            <button type="submit" class="btn btn-primario" id="btn-salvar"></button>
+            <button type="button" class="btn" id="btn-limpar">Limpar</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
